@@ -1,0 +1,20 @@
+# Java
+*.class
+
+# Haskell
+*.hi
+*.o
+*.dyn_hi
+*.dyn_o
+dist-newstyle/
+.stack-work/
+
+# IDEs / Editors
+.idea/
+.vscode/
+*.iml
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
