@@ -5,9 +5,9 @@ public class Producto{
     public final double iva = 0.21;     //      constante: no se puede reasignar
     
     public Producto(String nombre){
-     
+    
         this.nombre = nombre;
-     
+    
         cantProductos++;        //      suma sobre la misma variable global de la clase
         
     }
