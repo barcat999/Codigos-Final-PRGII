@@ -1186,17 +1186,17 @@ public class EjemploAnonimaYLambda {
 /*CODIGOS PRACTICA UNIDAD 4*/
 
 {-CONCEPTOS BASE Y EVALUACION PEREZOSA-}
--- TRANSPARENCIA REFERENCIAL -> misma entrada = siempre misma salida, sin efectos secundarios
+-- TRANSPARENCIA REFERENCIAL -> misma entrada = siempre misma salida , sin efectos secundarios
 suma :: Int -> Int -> Int
 suma x y = x + y
--- Llamar a 'suma 2 3' siempre da 5; no existen variables globales que alteren el resultado.
+-- llamar a 'suma 2 3' siempre da 5; no existen variables globales que alteren el resultado
 
 -- EVALUACION PEREZOSA (Lazy Evaluation) -> solo evalua lo estrictamente necesario
--- 1) Permite estructuras infinitas: [1..] no colapsa porque 'take 5' frena al conseguir 5 elementos
+-- permite estructuras infinitas: [1..] no colapsa porque 'take 5' frena al conseguir 5 elementos
 primerosCincoPares :: [Int]
-primerosCincoPares = take 5 [ x | x <- [1..], even x ]   -- Resultado: [2, 4, 6, 8, 10]
+primerosCincoPares = take 5 [ x | x <- [1..] , even x ]     --        resultado: [2 , 4 , 6 , 8 , 10]
 
--- 2) Evita calculos o errores en argumentos que no se usan (en evaluacion ansiosa explotaria)
+-- evita calculos o errores en argumentos que no se usan (en evaluacion ansiosa explotaria)
 ignorarSegundo :: Int -> Int -> Int
 ignorarSegundo x y = x + 10
 -- ignorarSegundo 5 (div 1 0) ==> 15 (no lanza error porque 'y' nunca se evalua)
@@ -1210,27 +1210,29 @@ type Base   = Float
 type Altura = Float
 
 -- 'data' (Forma 1: Estandar / Tipo Suma) -> crea un tipo NUEVO con sus constructores
--- 'deriving (Show, Eq)' genera automaticamente impresion por consola y comparacion con (==)
+-- 'deriving (Show , Eq)' genera automaticamente impresion por consola y comparacion con (==)
 data Figura = Circulo Radio | Rectangulo Base Altura
-    deriving (Show, Eq)
+    deriving (Show , Eq)
 
 -- Desventaja de 'data' estandar: hay que escribir funciones a mano con comodines '_' para leer campos
 area :: Figura -> Float
-area (Circulo r)      = pi * r * r
+area (Circulo r) = pi * r * r
 area (Rectangulo b h) = b * h
 
 -- 'data' (Forma 2: Record Syntax) -> nombra cada campo y AUTOGENERA getters
-data Alumno = Alumno {
-    legajo   :: Int,        -- Haskell crea automaticamente: legajo :: Alumno -> Int
-    nombre   :: String,     -- nombre :: Alumno -> String
-    promedio :: Float       -- promedio :: Alumno -> Float
-} deriving (Show, Eq)
+data Alumno = Alumno{
 
--- Instanciacion (al nombrar los campos, se pueden pasar en cualquier orden)
+    legajo :: Int ,     --      Haskell crea automaticamente: legajo :: Alumno -> Int
+    nombre :: String ,      --      nombre :: Alumno -> String
+    promedio :: Float       --      promedio :: Alumno -> Float
+
+}deriving (Show , Eq)
+
+-- Instanciacion (al nombrar los campos , se pueden pasar en cualquier orden)
 alumno1 :: Alumno
-alumno1 = Alumno { legajo = 1045, nombre = "Alejo", promedio = 8.5 }
+alumno1 = Alumno { legajo = 1045 , nombre = "Alejo" , promedio = 8.5 }
 
--- Uso de los getters automaticos
+--  uso de los getters automaticos
 estaPromocionado :: Alumno -> Bool
 estaPromocionado a = promedio a >= 7.0                  -- estaPromocionado alumno1 ==> True
 
@@ -1240,21 +1242,21 @@ subirNota a nuevaNota = a { promedio = nuevaNota }
 
 /*-----------------------------------------------------------------*/
 
-{-CREACION DE OPERADORES PROPIOS -}
--- Se definen como funciones de 2 argumentos usando simbolos entre parentesis
--- Se puede indicar asociatividad (infixl = izq, infixr = der, infix = sin) y prioridad (0 a 9)
+{-CREACION DE OPERADORES PROPIOS-}
+-- se definen como funciones de 2 argumentos usando simbolos entre parentesis
+-- se puede indicar asociatividad (infixl = izq , infixr = der , infix = sin) y prioridad (0 a 9)
 infix 4 ~=
 (~=) :: Float -> Float -> Bool
 x ~= y = abs (x - y) < 0.0001
--- Uso infijo:  3.00001 ~= 3.0   ==>  True
--- Uso prefijo: (~=) 3.00001 3.0 ==>  True
+-- uso infijo:  3.00001 ~= 3.0 ==>  True
+-- uso prefijo: (~=) 3.00001 3.0 ==>  True
 
 /*-----------------------------------------------------------------*/
 
-{-LISTAS POR COMPRENSION -}
+{-LISTAS POR COMPRENSION-}
 -- Sintaxis: [ expresion | generador , condicion/predicado ]
 doblesDePares :: [Int]
-doblesDePares = [ x * 2 | x <- [1..10], even x ]        -- Resultado: [4, 8, 12, 16, 20]
+doblesDePares = [ x * 2 | x <- [1..10] , even x ]       --      resultado: [4 , 8 , 12 , 16 , 20]
 
 /*-----------------------------------------------------------------*/
 
@@ -1304,13 +1306,13 @@ sumar x y = x + y
 
 -- APLICACION PARCIAL -> pasamos menos argumentos de los que pide y obtenemos una funcion nueva
 sumarCinco :: Int -> Int
-sumarCinco = sumar 5                                    -- sumarCinco 3 ==> 8
+sumarCinco = sumar 5        --      sumarCinco 3 ==> 8
 
 -- SECCIONES -> aplicacion parcial exclusiva para operadores binarios (entre parentesis)
-dividirDiezEntre = (10 /)       -- Seccion izquierda: \x -> 10 / x  ( (10/) 2 ==> 5.0 )
-dividirPorDos    = (/ 2)        -- Seccion derecha:   \x -> x / 2   ( (/2) 10 ==> 5.0 )
-mayoresA5        = filter (> 5) -- Equivale a: filter (\x -> x > 5)
-agregarCero      = map (0 :)    -- Equivale a: map (\xs -> 0 : xs)
+dividirDiezEntre = (10 /)       --      Seccion izquierda: \x -> 10 / x  ( (10/) 2 ==> 5.0 )
+dividirPorDos = (/ 2)       --      Seccion derecha: \x -> x / 2   ( (/2) 10 ==> 5.0 )
+mayoresA5 = filter (> 5)        --     Equivale a: filter (\x -> x > 5)
+agregarCero = map (0 :)     --      Equivale a: map (\xs -> 0 : xs)
 -- TRAMPA DE EXAMEN: (-1) NO es una seccion de resta (es el numero -1); se usa (subtract 1)
 
 /*-----------------------------------------------------------------*/
@@ -1326,7 +1328,7 @@ soloPares = filter even
 
 -- composicion (.) :: (b -> c) -> (a -> b) -> a -> c -> encadena de derecha a izquierda
 longitudEsPar :: String -> Bool
-longitudEsPar = even . length   -- Primero calcula 'length', y al resultado le aplica 'even'
+longitudEsPar = even . length       --      primero calcula 'length', y al resultado le aplica 'even'
 
 -- plegado / reduccion -> reduce una lista a un unico valor usando un acumulador
 sumarTodo :: [Int] -> Int
@@ -1338,28 +1340,28 @@ sumarTodo = foldr (+) 0         -- foldr agrupa a derecha: 1 + (2 + (3 + 0))
 {-POLIMORFISMO PARAMETRICO Y AD-HOC (Typeclasses)-}
 -- POLIMORFISMO PARAMETRICO -> funciona igual para CUALQUIER tipo 'a' sin restricciones
 longitud :: [a] -> Int
-longitud []     = 0
-longitud (_:xs) = 1 + longitud xs   -- '_' (subrayado) ignora el valor de la cabeza
+longitud [] = 0
+longitud (_:xs) = 1 + longitud xs       --      '_' (subrayado) ignora el valor de la cabeza
 
 invertirPar :: (a, b) -> (b, a)
 invertirPar (x, y) = (y, x)
 
 -- POLIMORFISMO AD-HOC -> restringe la variable de tipo con '=>' exigiendo una Typeclass
-sonIguales :: Eq a => a -> a -> Bool        -- Eq: habilita == y /=
+sonIguales :: Eq a => a -> a -> Bool        --      Eq: habilita == y /=
 sonIguales x y = x == y
 
-mayor :: Ord a => a -> a -> a               -- Ord: habilita <, >, <=, >=
+mayor :: Ord a => a -> a -> a       --      Ord: habilita <, >, <=, >=
 mayor x y
     | x >= y    = x
     | otherwise = y
 
-cuadrado :: Num a => a -> a                 -- Num: habilita +, -, *
+cuadrado :: Num a => a -> a     --      Num: habilita +, -, *
 cuadrado x = x * x
 
 {-
 RECORDAR:
-- String es un sinonimo de [Char] (lista de caracteres)
-- Tuplas: tamaño fijo y tipos distintos (fst y snd solo andan en pares). Listas: tamaño variable y mismo tipo
-- Operador a funcion prefija: (+) 3 4  |  Funcion a operador infijo: 10 `div` 2
-- Otras Typeclasses clave: Show (convertir a String con 'show'), Read (parsear desde String)
+    - String es un sinonimo de [Char] (lista de caracteres)
+    - Tuplas: tamaño fijo y tipos distintos (fst y snd solo andan en pares). Listas: tamaño variable y mismo tipo
+    - Operador a funcion prefija: (+) 3 4  |  Funcion a operador infijo: 10 `div` 2
+    - Otras Typeclasses clave: Show (convertir a String con 'show'), Read (parsear desde String)
 -}
